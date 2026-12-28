@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1218" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Urban Front" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta
+      name="description"
+      content="Urban Front is a mobile-first 3D urban shooter. Capture bases, command the streets, and take the enemy headquarters."
+    />
+    <title>Urban Front</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-CqkyVppN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DIio3BzT.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view" aria-label="Urban Front battlefield"></canvas>
+
+      <section id="menu" class="screen">
+        <div class="menu-card">
+          <p class="eyebrow">Blue Force // Solo Command</p>
+          <h1>URBAN<br />FRONT</h1>
+          <p class="lede">
+            Take the city block by block. Only commanders capture bases. Break the red line, then seize their headquarters.
+          </p>
+          <div class="menu-stats">
+            <div><span>Coins</span><strong id="menu-coins">0</strong></div>
+            <div><span>Loadout</span><strong id="menu-loadout">Service Rifle</strong></div>
+          </div>
+          <div class="match-setup" id="match-setup">
+            <div class="setup-row" role="radiogroup" aria-label="Map">
+              <span class="setup-label">Map</span>
+              <div class="seg" id="map-select">
+                <button type="button" class="seg-btn on" data-map="residential">Residential Block</button>
+                <button type="button" class="seg-btn" data-map="mainstreet">Main Street</button>
+                <button type="button" class="seg-btn" data-map="docks">Shipping Docks</button>
+              </div>
+            </div>
+            <div class="setup-row" role="radiogroup" aria-label="Time of day">
+              <span class="setup-label">Time</span>
+              <div class="seg" id="time-select">
+                <button type="button" class="seg-btn on" data-time="day">Day</button>
+                <button type="button" class="seg-btn" data-time="night">Night</button>
+              </div>
+            </div>
+            <p class="fine" id="map-blurb">Balanced street grid, 7 bases, HQ mortars</p>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-deploy" class="btn primary" type="button">Deploy</button>
+            <button id="btn-armory" class="btn" type="button">Armory</button>
+            <button id="btn-help" class="btn ghost" type="button">How to Play</button>
+          </div>
+          <p class="fine">Best in landscape on a phone. Desktop: WASD, mouse, V camera.</p>
+        </div>
+      </section>
+
+      <section id="armory" class="screen hidden">
+        <div class="panel">
+          <header class="panel-head">
+            <div>
+              <p class="eyebrow">Quartermaster</p>
+              <h2>Armory &amp; Loadout</h2>
+            </div>
+            <div class="coin-pill"><span>Coins</span><strong id="armory-coins">0</strong></div>
+          </header>
+          <div class="armory-grid">
+            <div>
+              <h3>Starting Weapons</h3>
+              <div id="weapon-list" class="stack"></div>
+            </div>
+            <div>
+              <h3>Permanent Upgrades</h3>
+              <div id="upgrade-list" class="stack"></div>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <button id="btn-armory-back" class="btn" type="button">Back</button>
+            <button id="btn-armory-deploy" class="btn primary" type="button">Deploy with Loadout</button>
+          </footer>
+        </div>
+      </section>
+
+      <section id="help" class="screen hidden">
+        <div class="panel narrow">
+          <p class="eyebrow">Field Manual</p>
+          <h2>How to Play</h2>
+          <ul class="manual">
+            <li>Capture a base by standing in its ring. Bots fight, but they never capture.</li>
+            <li>A headquarters can be taken only while that faction holds no other bases. At the opening, neither side holds extra ground, so both headquarters start vulnerable until someone claims a field base.</li>
+            <li>Each base you hold can field up to 3 soldiers. The first arrives 10 seconds after the capture, then one more every 10 seconds. Spawning pauses while the base is contested or an enemy is inside the fort.</li>
+            <li>Soldiers push the closest base their team does not hold and stay there until a commander captures it. They never capture bases themselves.</li>
+            <li>Commanders redeploy after 10 seconds at any base their team still holds, including a contested base. If that base falls before you spawn, you return to headquarters or another friendly base.</li>
+            <li>Matches last 10 minutes. Taking the enemy headquarters wins immediately. If the clock runs out, the higher score wins: 500 per base held at the end, 100 per capture, 50 per commander kill, and −20 per commander death. Soldier and bot kills award 0 points.</li>
+            <li>Each base is a mini-fort with sandbag cover, wide gates, and four corner machine-gun turrets. Climb the stairs onto a tower to reach a turret. A turret never aims or fires unless a commander or soldier is manning it. Face an unoccupied turret and use Action to man it, then aim and fire it like a weapon. Action again exits. Bots and AI commanders man free corner turrets while defending or holding a fort. Shoot a turret to disable it for a short repair.</li>
+            <li>Search street lanes, sidewalks, and rooftops for shotguns, rockets, LMGs, snipers, shields, medkits, and grenade crates.</li>
+            <li>Throw grenades with G, or the Grenade button above the left stick. Cars and propane tanks explode when shot or blasted, and nearby tanks or cars can chain-react.</li>
+            <li>Every base fort has a Resupply crate and a Medic cabinet. Face a friendly Resupply station and use Action to refill reserve ammo and grenades, up to 3 grenades. Face a friendly Medic station while hurt and hold Action, or hold E, to heal slowly. Healing stops if you release, look away, step out of range, or reach full health.</li>
+            <li>You, bots, and commanders start with 1 grenade and can carry 3. Assault rifles start with 150 reserve rounds and hold 300. Shotguns start with 50 and hold 100. The service pistol starts with 30 and holds 100.</li>
+            <li>Bots and commanders start with one grenade. They lob grenades at enemies behind cover, manned corner turrets, or clustered targets, and they step away from incoming grenades. Grenades bounce off walls and buildings instead of passing through them.</li>
+            <li>Bots, commanders, and manned turrets fire only when they can see an enemy's torso or head. A wall or building in the way makes them hold or move around the corner until the shot is clear.</li>
+            <li>Aim: headshots deal 1.75× damage and ping gold. On touch, the aim stick slows and gently pulls toward an enemy near your crosshair. Red arcs around the crosshair point toward incoming fire. Toggle ADS with Right-Click or the ADS button for a zoomed view and tighter spread; the Sniper gets a full scope.</li>
+            <li>Squad: orders go to up to 4 friendly bots within 25m. Follow Me (Z) keeps them at your side, Attack (X) pushes them at the enemy near your crosshair or the nearest enemy base, and Hold Here (H) makes them defend your current spot. Press the same order again to release them. They also return to normal AI if you die.</li>
+            <li>Streaks: 3 commander kills or base captures in a row without dying unlocks a UAV Radar Sweep (Q) that shows every enemy on the minimap for 15 seconds. Enemies are otherwise visible on the minimap only near your side. 5 unlocks a Supply Drop (Q): full shield, health, ammo and grenades.</li>
+            <li>Commanders get 2.5 seconds of spawn protection that ends early if they fire. The kill feed sits on the left, and banners warn when a friendly base is contested, under attack, captured or lost.</li>
+            <li>Earn coins for captures, eliminations, and victories. Spend them in the Armory.</li>
+            <li>Jump with Space or JMP. A jump reaches half a story. Face a ledge up to three-quarter story and press E, Space, or the Action button to mantle.</li>
+            <li>Buildings one story and taller have ladders. Walk in, push forward to climb, pull back to descend, and jump to drop off.</li>
+            <li>Large city buildings have a front door and a back door. Both start closed. Face a door and use Action, or E, to open or close it. A closed door blocks movement, shots, grenades, and sight. Ground-floor windows and the upstairs room windows are open cutouts, so shots and grenades pass through them while the sills and walls still block. Interior stairs lead to the upstairs room.</li>
+            <li>Phone: left stick moves, right stick aims, FIRE shoots, RLD reloads. The Action button appears only when you face a door, ladder, ledge, gun, shield, turret, Resupply station, or Medic station. Desktop: WASD, mouse, click, R, Shift, Space, E, V.</li>
+          </ul>
+          <button id="btn-help-back" class="btn primary" type="button">Understood</button>
+        </div>
+      </section>
+
+      <div id="hud" class="hidden">
+        <div class="topbar">
+          <div class="vitals">
+            <div class="bar shield"><i id="shield-fill"></i><span id="shield-text">SHD 0</span></div>
+            <div class="bar health"><i id="health-fill"></i><span id="health-text">HP 100</span></div>
+            <div class="ammo-line">
+              <strong id="weapon-name">Service Rifle</strong>
+              <span id="ammo-text">30 / 150 · G 1</span>
+            </div>
+            <div id="sprint-flag" class="sprint-flag hidden">SPRINT</div>
+          </div>
+          <div class="objective">
+            <div class="match-meta">
+              <strong id="match-clock">10:00</strong>
+              <span id="match-score">BLUE 0 · RED 0</span>
+            </div>
+            <div id="base-strip" class="base-strip"></div>
+            <div id="announce" class="announce"></div>
+          </div>
+          <div class="top-right">
+            <canvas id="minimap" width="148" height="148" aria-label="Minimap"></canvas>
+            <div class="hud-tools">
+              <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute">SND</button>
+              <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause">II</button>
+            </div>
+            <div class="coin-pill small"><span>Coins</span><strong id="hud-coins">0</strong></div>
+          </div>
+        </div>
+
+        <div id="crosshair" class="crosshair" aria-hidden="true"></div>
+        <div id="hitmarker" class="hitmarker hidden" aria-hidden="true"></div>
+        <div id="capture-hud" class="capture-hud hidden">
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <circle cx="36" cy="36" r="30" class="cap-bg"></circle>
+            <circle id="capture-arc" cx="36" cy="36" r="30" class="cap-fg"></circle>
+          </svg>
+          <div>
+            <strong id="capture-name">Central Plaza</strong>
+            <span id="capture-status">Capturing</span>
+          </div>
+        </div>
+        <div id="prompt" class="prompt hidden"></div>
+        <div id="killcam" class="killcam hidden" aria-live="polite"></div>
+        <div id="respawn" class="respawn hidden">
+          <span id="respawn-time">Redeploy in 10</span>
+          <div id="spawn-picker" class="spawn-picker"></div>
+        </div>
+        <div id="floaters" class="floaters"></div>
+        <div id="damage-vignette" class="damage-vignette"></div>
+        <div id="protect-shimmer" class="protect-shimmer"></div>
+        <div id="scope" class="scope hidden" aria-hidden="true"></div>
+        <div id="damage-arcs" class="damage-arcs" aria-hidden="true"></div>
+        <div id="alert-banner" class="alert-banner hidden" aria-live="assertive"></div>
+        <div class="tactical-left">
+          <div id="squad-strip" class="squad-strip" aria-label="Squad orders">
+            <button id="squad-follow" class="pill" type="button">FOLLOW<em>Z</em></button>
+            <button id="squad-attack" class="pill" type="button">ATTACK<em>X</em></button>
+            <button id="squad-hold" class="pill" type="button">HOLD<em>H</em></button>
+          </div>
+          <div class="streak-row">
+            <button id="btn-streak" class="pill streak hidden" type="button">UAV [Q]</button>
+            <span id="streak-count" class="streak-count"></span>
+          </div>
+          <div id="killfeed" class="killfeed" aria-live="off"></div>
+        </div>
+
+        <div id="touch" class="touch hidden">
+          <button id="btn-grenade" class="touch-btn grenade" type="button">NADE 1</button>
+          <div id="stick-zone" class="stick-zone">
+            <div id="stick-base" class="stick-base"><div id="stick-knob" class="stick-knob"></div></div>
+          </div>
+          <div class="aim-cluster">
+            <button id="btn-reload" class="touch-btn reload" type="button">RLD</button>
+            <div id="aim-zone" class="aim-zone">
+              <div id="aim-base" class="stick-base aim-base"><div id="aim-knob" class="stick-knob"></div></div>
+            </div>
+          </div>
+          <button id="btn-fire" class="touch-btn fire" type="button">FIRE</button>
+          <button id="btn-ads" class="touch-btn ads" type="button">ADS</button>
+          <button id="btn-jump" class="touch-btn jump" type="button">JMP</button>
+          <button id="btn-view" class="touch-btn view-toggle" type="button">3RD</button>
+        </div>
+        <button id="btn-action" class="action-btn hidden" type="button">CLIMB</button>
+
+        <div id="mortar-ui" class="mortar-ui hidden">
+          <canvas id="mortar-map" width="720" height="720" aria-label="Mortar targeting map"></canvas>
+          <div class="mortar-panel">
+            <strong class="mortar-title">MORTAR</strong>
+            <span id="mortar-status" class="mortar-status" data-phase="ready">READY</span>
+            <span id="mortar-info" class="mortar-info"></span>
+            <button id="mortar-fire" class="mortar-btn fire" type="button">FIRE</button>
+            <button id="mortar-exit" class="mortar-btn" type="button">EXIT</button>
+          </div>
+        </div>
+
+        <div id="duel-banner" class="duel-banner hidden">AI DUEL · BLUE COMMANDER VS RED COMMANDER · NO BOTS</div>
+        <div id="desktop-hint" class="desktop-hint">WASD move · Mouse look · Click fire · R reload · G grenade · Shift sprint · Space jump · E action · C crouch · V camera · Right-click ADS · Z/X/H squad · Q streak</div>
+      </div>
+
+      <section id="pause" class="screen hidden">
+        <div class="panel narrow">
+          <p class="eyebrow">Match Paused</p>
+          <h2>Hold Position</h2>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn primary" type="button">Resume</button>
+            <button id="btn-quit" class="btn" type="button">Abort to Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="screen hidden">
+        <div class="panel narrow">
+          <p class="eyebrow" id="result-kicker">Match Complete</p>
+          <h2 id="result-title">Victory</h2>
+          <div id="result-lines" class="result-lines"></div>
+          <div class="menu-actions">
+            <button id="btn-again" class="btn primary" type="button">Rematch</button>
+            <button id="btn-result-armory" class="btn" type="button">Armory</button>
+            <button id="btn-result-menu" class="btn ghost" type="button">Menu</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
