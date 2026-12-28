@@ -1,8 +1,8 @@
 // Offline service worker template. vite.config.ts stamps the two placeholders below
 // at build time and emits the result as dist/sw.js.
-const VERSION = "b7e62f2b0e5c";
+const VERSION = "f950ccaf1303";
 const CACHE = "urban-front-" + VERSION;
-const PRECACHE = ["./","./index.html","./apple-touch-icon.png","./assets/index-Dyno6_VY.js","./assets/index-qkqdRi2F.css","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
+const PRECACHE = ["./","./index.html","./apple-touch-icon.png","./assets/index-CTsCnQLf.js","./assets/index-qkqdRi2F.css","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -28,11 +28,22 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   if (new URL(req.url).origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      if (req.mode === "navigate") return caches.match(new URL("./index.html", self.registration.scope).href);
-      return fetch(req);
-    }),
-  );
+  if (req.mode === "navigate") {
+    // Network-first HTML so new deploys show up; fall back to the cached shell offline.
+    const shell = new URL("./index.html", self.registration.scope).href;
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(shell, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(shell).then((hit) => hit || caches.match(req, { ignoreSearch: true }))),
+    );
+    return;
+  }
+  // Hashed assets, icons, manifest: cache-first.
+  event.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
 });
