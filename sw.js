@@ -1,8 +1,8 @@
 // Offline service worker template. vite.config.ts stamps the two placeholders below
 // at build time and emits the result as dist/sw.js.
-const VERSION = "6bf44c534c28";
+const VERSION = "ecf933972692";
 const CACHE = "urban-front-" + VERSION;
-const PRECACHE = ["./","./index.html","./apple-touch-icon.png","./assets/index-B9RTtzup.css","./assets/index-BiK0PnCx.js","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
+const PRECACHE = ["./","./index.html","./apple-touch-icon.png","./assets/index-B2lRYw29.css","./assets/index-Dl9BdNl-.js","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
