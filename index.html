@@ -19,8 +19,8 @@
     />
     <title>Urban Front</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-Dl9BdNl-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B2lRYw29.css">
+    <script type="module" crossorigin src="./assets/index-E0P3P-H5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C2beKkNw.css">
   </head>
   <body>
     <div id="app">
@@ -104,6 +104,14 @@
               <span>Sound</span>
               <button id="btn-set-mute" class="btn" type="button">ON</button>
             </div>
+            <div class="setting-row">
+              <span>Head Bob &amp; Weapon Sway</span>
+              <button id="btn-set-bob" class="btn" type="button">ON</button>
+            </div>
+            <div class="setting-row">
+              <span>Graphics Quality <small>(applies next match)</small></span>
+              <button id="btn-set-quality" class="btn" type="button">AUTO</button>
+            </div>
           </div>
           <button id="btn-settings-back" class="btn primary" type="button">Back</button>
         </div>
@@ -156,7 +164,8 @@
             <li>Bots, commanders, and manned turrets fire only when they can see an enemy's torso or head. A wall or building in the way makes them hold or move around the corner until the shot is clear.</li>
             <li>Aim: headshots deal 1.75× damage and ping gold. On touch, the aim stick slows and gently pulls toward an enemy near your crosshair. Red arcs around the crosshair point toward incoming fire. Toggle ADS with Right-Click or the ADS button for a zoomed view and tighter spread; the Sniper gets a full scope.</li>
             <li>Squad: orders go to up to 4 friendly bots within 25m. Follow Me (Z) keeps them at your side, Attack (X) pushes them at the enemy near your crosshair or the nearest enemy base, and Hold Here (H) makes them defend your current spot. Press the same order again to release them. They also return to normal AI if you die.</li>
-            <li>Streaks: 3 commander kills or base captures in a row without dying unlocks a UAV Radar Sweep (Q) that shows every enemy on the minimap for 15 seconds. Enemies are otherwise visible on the minimap only near your side. 5 unlocks a Supply Drop (Q): full shield, health, ammo and grenades.</li>
+            <li>Streaks: 3 commander kills or base captures in a row without dying unlocks a UAV Radar Sweep (Q) that shows every enemy on the minimap for 15 seconds. Enemies are otherwise visible on the minimap only near your side. 5 unlocks a Minigun (Q): one 300-round belt, 30 damage per hit, no reload. Barrels spin up for 0.3s, you walk at 60% speed, and sprint and crouch are disabled. It can't be used on a turret or mortar. When the belt runs out or you die, your Armory loadout comes back. 12 unlocks an Artillery Barrage (Q): a full-screen map opens, drag the reticle anywhere and press FIRE ARTILLERY (CANCEL keeps it unused). 12 mortar-type shells land over 10 seconds at random points inside a circle about two bases wide, each with a 1.75x blast radius. Shells hurt friendly units too.</li>
+            <li>Parachutes are single use: one opens automatically after a fall of more than one story and is used up, so grab a new one at a Parachute Station (a PARACHUTE tag shows while you carry one). Any free fall of two stories or more without an open parachute is lethal; ziplines and ladders are safe. Ziplines run at half speed.</li>
             <li>Commanders get 2.5 seconds of spawn protection that ends early if they fire. The kill feed sits on the left, and banners warn when a friendly base is contested, under attack, captured or lost.</li>
             <li>Earn coins for captures, eliminations, and victories. Spend them in the Armory.</li>
             <li>Jump with Space or JMP. A jump reaches half a story. Face a ledge up to three-quarter story and press E, Space, or the Action button to mantle.</li>
@@ -235,6 +244,7 @@
           <div class="streak-row">
             <button id="btn-streak" class="pill streak hidden" type="button">UAV [Q]</button>
             <span id="streak-count" class="streak-count"></span>
+            <span id="chute-ind" class="streak-count chute-ind"></span>
           </div>
           <div id="killfeed" class="killfeed" aria-live="off"></div>
         </div>
