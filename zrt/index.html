@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b140f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ZRT" />
+    <link rel="manifest" href="../zrt/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../zrt/apple-touch-icon.png" />
+    <meta
+      name="description"
+      content="Zombie Response Team: contain the outbreak in a packed city. Save as many civilians as you can. Plays fully offline."
+    />
+    <title>Zombie Response Team</title>
+    <link rel="icon" href="../zrt/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="../assets/zrt-BCXOvjXy.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/guns-Bn048XEi.js">
+    <link rel="stylesheet" crossorigin href="../assets/zrt-D9-a30Z2.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view" aria-label="Zombie Response Team city"></canvas>
+      <canvas id="pings"></canvas>
+
+      <section id="menu" class="screen">
+        <div class="card menu-card">
+          <div class="menu-title">
+            <p class="eyebrow">Response Team // Downtown</p>
+            <h1>ZOMBIE<br />RESPONSE<br />TEAM</h1>
+            <p class="lede">One zombie. A city full of people. Stop the spread, save the survivors.</p>
+            <div class="stat-row">
+              <div><span>Coins</span><strong id="menu-coins">0</strong></div>
+              <div><span>Best</span><strong id="menu-stars">-</strong></div>
+            </div>
+          </div>
+          <div class="menu-side">
+            <button id="btn-play" class="btn primary" type="button">Play</button>
+            <div class="setup-row" role="radiogroup" aria-label="Difficulty">
+              <span class="setup-label">Difficulty</span>
+              <div class="seg" id="difficulty-select">
+                <button type="button" class="seg-btn" data-difficulty="easy">Easy</button>
+                <button type="button" class="seg-btn on" data-difficulty="medium">Medium</button>
+                <button type="button" class="seg-btn" data-difficulty="hard">Hard</button>
+              </div>
+            </div>
+            <p class="fine" id="difficulty-blurb"></p>
+            <button id="btn-settings" class="btn" type="button">Settings</button>
+            <p class="fine">Landscape. Left stick moves, drag right side to aim. Desktop: WASD, mouse, E barricade, V camera.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="screen hidden">
+        <div class="card settings-card">
+          <h2>Settings</h2>
+          <div class="settings-grid">
+            <div class="setting-row">
+              <span>Graphics</span>
+              <div class="seg" id="quality-select">
+                <button type="button" class="seg-btn" data-quality="low">Low</button>
+                <button type="button" class="seg-btn" data-quality="medium">Medium</button>
+                <button type="button" class="seg-btn" data-quality="high">High</button>
+              </div>
+            </div>
+            <label class="setting-row" for="sens-range">
+              <span>Aim sensitivity</span>
+              <input id="sens-range" type="range" min="0.3" max="2" step="0.05" value="0.9" />
+              <strong id="sens-val">0.90x</strong>
+            </label>
+            <label class="setting-row" for="stress-toggle">
+              <span>Stress test (FPS + crowd size)</span>
+              <input id="stress-toggle" type="checkbox" />
+            </label>
+            <label class="setting-row" id="pop-row" for="pop-range">
+              <span>Civilians</span>
+              <input id="pop-range" type="range" min="100" max="1000" step="50" value="400" />
+              <strong id="pop-val">400</strong>
+            </label>
+          </div>
+          <button id="btn-settings-back" class="btn primary" type="button">Back</button>
+        </div>
+      </section>
+
+      <section id="pause" class="screen hidden">
+        <div class="card pause-card">
+          <h2>Paused</h2>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn primary" type="button">Resume</button>
+            <button id="btn-quit" class="btn" type="button">Quit to menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="screen hidden">
+        <div class="card results-card">
+          <h2 id="res-title">Mission complete</h2>
+          <div class="stars" id="res-stars"></div>
+          <table class="breakdown" id="res-table"></table>
+          <div class="menu-actions">
+            <button id="btn-retry" class="btn primary" type="button">Play again</button>
+            <button id="btn-results-menu" class="btn" type="button">Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="hud" class="hidden">
+        <div id="inf-panel">
+          <div class="inf-line">Population infected: <strong id="inf-pct">0%</strong></div>
+          <div class="inf-bar"><i id="inf-fill"></i></div>
+          <div class="counts">
+            <span>Zombies <b id="cnt-z">0</b></span>
+            <span>Civilians <b id="cnt-c">0</b></span>
+            <span>Squad <b id="cnt-s">0</b></span>
+          </div>
+          <div class="hp-bar"><i id="hp-fill"></i></div>
+        </div>
+        <canvas id="minimap" width="150" height="150"></canvas>
+        <div id="toast"></div>
+        <div id="stress" class="hidden">
+          <span id="fps">-- fps</span>
+          <span id="stress-info"></span>
+          <label>Civilians <input id="stress-pop" type="range" min="100" max="1000" step="50" /></label>
+          <b id="stress-pop-val"></b>
+        </div>
+        <div id="crosshair"></div>
+        <div id="ammo"><b id="ammo-gun">RIFLE</b> <span id="ammo-mag">30</span><small>/<span id="ammo-res">150</span></small> <em id="ammo-nade">3</em></div>
+
+        <div id="stick-zone"></div>
+        <div id="stick" class="hidden"><i></i></div>
+        <div id="look-zone"></div>
+        <div class="btns">
+          <button id="btn-pause" class="hbtn small" type="button" aria-label="Pause">II</button>
+          <button id="btn-cam" class="hbtn small" type="button" aria-label="Toggle camera">CAM</button>
+          <button id="btn-jump" class="hbtn" type="button">JUMP</button>
+          <button id="btn-crouch" class="hbtn small" type="button">CRCH</button>
+          <button id="btn-sprint" class="hbtn small" type="button">RUN</button>
+          <button id="btn-ads" class="hbtn small" type="button">ADS</button>
+          <button id="btn-reload" class="hbtn small" type="button">RLD</button>
+          <button id="btn-swap" class="hbtn small" type="button">GUN</button>
+          <button id="btn-nade" class="hbtn small" type="button">NADE</button>
+          <button id="btn-barricade" class="hbtn hidden" type="button">BARRICADE</button>
+          <button id="btn-fire" class="hbtn fire" type="button">FIRE</button>
+        </div>
+      </div>
+
+      <div id="rotate-hint">Rotate your phone to landscape</div>
+    </div>
+  </body>
+</html>
