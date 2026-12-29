@@ -19,8 +19,8 @@
     />
     <title>Urban Front</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-DPADHri-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DqQXmLl5.css">
+    <script type="module" crossorigin src="./assets/index-lPvJAyxN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index--_Kq2IZX.css">
   </head>
   <body>
     <div id="app">
@@ -188,16 +188,16 @@
             <div id="announce" class="announce"></div>
           </div>
           <div class="top-right">
-            <canvas id="minimap" width="148" height="148" aria-label="Minimap"></canvas>
             <div class="hud-tools">
+              <button id="btn-view" class="icon-btn" type="button" aria-label="Toggle first or third person view">1ST</button>
               <button id="btn-auto" class="icon-btn" type="button" aria-label="Toggle auto-fire">AUTO</button>
               <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute">SND</button>
               <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause">II</button>
             </div>
-            <div class="coin-pill small"><span>Coins</span><strong id="hud-coins">0</strong></div>
           </div>
         </div>
 
+        <canvas id="minimap" width="148" height="148" aria-label="Minimap"></canvas>
         <div id="crosshair" class="crosshair" aria-hidden="true"></div>
         <div id="hitmarker" class="hitmarker hidden" aria-hidden="true"></div>
         <div id="capture-hud" class="capture-hud hidden">
@@ -224,9 +224,9 @@
         <div id="alert-banner" class="alert-banner hidden" aria-live="assertive"></div>
         <div class="tactical-left">
           <div id="squad-strip" class="squad-strip" aria-label="Squad orders">
-            <button id="squad-follow" class="pill" type="button">FOLLOW<em>Z</em></button>
-            <button id="squad-attack" class="pill" type="button">ATTACK<em>X</em></button>
-            <button id="squad-hold" class="pill" type="button">HOLD<em>H</em></button>
+            <button id="squad-follow" class="pill" type="button">FLW<em>Z</em></button>
+            <button id="squad-attack" class="pill" type="button">ATK<em>X</em></button>
+            <button id="squad-hold" class="pill" type="button">HLD<em>H</em></button>
           </div>
           <div class="streak-row">
             <button id="btn-streak" class="pill streak hidden" type="button">UAV [Q]</button>
@@ -246,11 +246,11 @@
           <div class="aim-cluster">
             <button id="btn-reload" class="touch-btn reload" type="button">RLD</button>
           </div>
+          <button id="btn-fire-left" class="touch-btn fire-left" type="button">FIRE</button>
           <button id="btn-fire" class="touch-btn fire" type="button">FIRE</button>
           <button id="btn-ads" class="touch-btn ads" type="button">ADS</button>
           <button id="btn-jump" class="touch-btn jump" type="button">JMP</button>
           <button id="btn-crouch" class="touch-btn crouch" type="button">CRCH</button>
-          <button id="btn-view" class="touch-btn view-toggle" type="button">1ST</button>
         </div>
         <button id="btn-action" class="action-btn hidden" type="button">CLIMB</button>
 
