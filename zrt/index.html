@@ -19,9 +19,9 @@
     />
     <title>Zombie Response Team</title>
     <link rel="icon" href="../zrt/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="../assets/zrt-CqGOn6F5.js"></script>
+    <script type="module" crossorigin src="../assets/zrt-CC-wwrr6.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/guns-Bn048XEi.js">
-    <link rel="stylesheet" crossorigin href="../assets/zrt-Ber-Udf3.css">
+    <link rel="stylesheet" crossorigin href="../assets/zrt-BkgVbiwK.css">
   </head>
   <body>
     <div id="app">
@@ -131,22 +131,34 @@
         <div id="crosshair"></div>
         <div id="ammo"><b id="ammo-gun">RIFLE</b> <span id="ammo-mag">30</span><small>/<span id="ammo-res">150</span></small> <em id="ammo-nade">3</em></div>
 
-        <div id="stick-zone" class="stick-zone"></div>
-        <div id="look-zone" class="aim-zone"></div>
-        <div id="stick-base" class="stick-base"><div id="stick-knob" class="stick-knob"></div></div>
-        <div id="aim-base" class="stick-base aim-base"><div id="aim-knob" class="stick-knob"></div></div>
-        <div class="btns">
-          <button id="btn-pause" class="hbtn small" type="button" aria-label="Pause">II</button>
-          <button id="btn-cam" class="hbtn small" type="button" aria-label="Toggle camera">CAM</button>
-          <button id="btn-jump" class="hbtn" type="button">JUMP</button>
-          <button id="btn-crouch" class="hbtn small" type="button">CRCH</button>
-          <button id="btn-sprint" class="hbtn small" type="button">RUN</button>
-          <button id="btn-ads" class="hbtn small" type="button">ADS</button>
-          <button id="btn-reload" class="hbtn small" type="button">RLD</button>
-          <button id="btn-swap" class="hbtn small" type="button">GUN</button>
-          <button id="btn-nade" class="hbtn small" type="button">NADE</button>
-          <button id="btn-barricade" class="hbtn hidden" type="button">BARRICADE</button>
-          <button id="btn-fire" class="hbtn fire" type="button">FIRE</button>
+        <div class="top-right">
+          <div class="hud-tools">
+            <button id="btn-cam" class="icon-btn" type="button" aria-label="Toggle first or third person view">CAM</button>
+            <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause">II</button>
+          </div>
+        </div>
+
+        <!-- Touch layer: same markup, ids and classes as Urban Front's #touch (see src/style.css). -->
+        <div id="touch" class="touch">
+          <button id="btn-nade" class="touch-btn grenade" type="button">NADE</button>
+          <div id="stick-zone" class="stick-zone">
+            <div id="stick-base" class="stick-base"><div id="stick-knob" class="stick-knob"></div></div>
+          </div>
+          <div id="aim-zone" class="aim-zone">
+            <div id="aim-base" class="stick-base aim-base"><div id="aim-knob" class="stick-knob"></div></div>
+          </div>
+          <div class="aim-cluster">
+            <button id="btn-reload" class="touch-btn reload" type="button">RLD</button>
+          </div>
+          <button id="btn-fire-left" class="touch-btn fire-left" type="button">FIRE</button>
+          <button id="btn-fire" class="touch-btn fire" type="button">FIRE</button>
+          <button id="btn-ads" class="touch-btn ads" type="button">ADS</button>
+          <button id="btn-jump" class="touch-btn jump" type="button">JMP</button>
+          <button id="btn-crouch" class="touch-btn crouch" type="button">CRCH</button>
+          <!-- ZRT extras: row above the left FIRE button, same size as jump/crouch/ads. -->
+          <button id="btn-sprint" class="touch-btn extra extra-1" type="button">RUN</button>
+          <button id="btn-swap" class="touch-btn extra extra-2" type="button">GUN</button>
+          <button id="btn-barricade" class="touch-btn extra extra-3 hidden" type="button">BAR</button>
         </div>
       </div>
 
