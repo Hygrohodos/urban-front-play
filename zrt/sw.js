@@ -1,9 +1,9 @@
 // ZRT offline service worker template. vite.config.ts stamps the two placeholders below at build time and emits the
 // result as dist/zrt/sw.js (scope /urban-front-play/zrt/). It only ever touches caches prefixed "zrt-", so it can
 // never evict Urban Front's "urban-front-*" caches that live on the same origin.
-const VERSION = "08b7f84337a0";
+const VERSION = "76489259a039";
 const CACHE = "zrt-" + VERSION;
-const PRECACHE = ["./","./index.html","../assets/guns-Bn048XEi.js","../assets/zrt-BYVcjzpP.js","../assets/zrt-DeNf2mn8.css","./apple-touch-icon.png","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
+const PRECACHE = ["./","./index.html","../assets/models-BxVvPEhL.js","../assets/zrt-Boq5OiXs.js","../assets/zrt-CAn_CVnN.css","./apple-touch-icon.png","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

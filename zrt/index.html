@@ -19,9 +19,9 @@
     />
     <title>Zombie Response Team</title>
     <link rel="icon" href="../zrt/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="../assets/zrt-BYVcjzpP.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/guns-Bn048XEi.js">
-    <link rel="stylesheet" crossorigin href="../assets/zrt-DeNf2mn8.css">
+    <script type="module" crossorigin src="../assets/zrt-Boq5OiXs.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/models-BxVvPEhL.js">
+    <link rel="stylesheet" crossorigin href="../assets/zrt-CAn_CVnN.css">
   </head>
   <body>
     <div id="app">
@@ -50,9 +50,31 @@
               </div>
             </div>
             <p class="fine" id="difficulty-blurb"></p>
-            <button id="btn-settings" class="btn" type="button">Settings</button>
+            <div class="menu-actions">
+              <button id="btn-armory" class="btn" type="button">Armory</button>
+              <button id="btn-settings" class="btn" type="button">Settings</button>
+            </div>
             <p class="fine">Landscape. Left stick moves, drag right side to aim. Desktop: WASD, mouse, E barricade, V camera.</p>
           </div>
+        </div>
+      </section>
+
+      <section id="armory" class="screen hidden">
+        <div class="card armory-card">
+          <header class="panel-head">
+            <div>
+              <p class="eyebrow">Quartermaster</p>
+              <h2>Armory &amp; Loadout</h2>
+            </div>
+            <div class="coin-pill"><span>Coins</span><strong id="armory-coins">0</strong></div>
+          </header>
+          <h3>Starting Weapons</h3>
+          <div id="weapon-list" class="stack"></div>
+          <p class="fine">You spawn with your chosen primary plus the sidearm. GUN cycles them. Ammo crates and reinforcements refill both.</p>
+          <footer class="panel-foot">
+            <button id="btn-armory-back" class="btn" type="button">Back</button>
+            <button id="btn-armory-deploy" class="btn primary" type="button">Deploy with Loadout</button>
+          </footer>
         </div>
       </section>
 
@@ -122,6 +144,7 @@
         </div>
         <canvas id="minimap" width="150" height="150"></canvas>
         <div id="toast"></div>
+        <div id="bar-prompt" class="hidden"></div>
         <div id="stress" class="hidden">
           <span id="fps">-- fps</span>
           <span id="stress-info"></span>
@@ -157,9 +180,8 @@
           <button id="btn-jump" class="touch-btn jump" type="button">JMP</button>
           <button id="btn-crouch" class="touch-btn crouch" type="button">CRCH</button>
           <!-- ZRT extras: row above the left FIRE button, same size as jump/crouch/ads. -->
-          <button id="btn-sprint" class="touch-btn extra extra-1" type="button">RUN</button>
-          <button id="btn-swap" class="touch-btn extra extra-2" type="button">GUN</button>
-          <button id="btn-barricade" class="touch-btn extra extra-3 hidden" type="button">BAR</button>
+          <button id="btn-swap" class="touch-btn extra extra-1" type="button">GUN</button>
+          <button id="btn-barricade" class="touch-btn extra extra-2 hidden" type="button">BAR</button>
         </div>
       </div>
 
