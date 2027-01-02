@@ -19,9 +19,9 @@
     />
     <title>Zombie Response Team</title>
     <link rel="icon" href="../zrt/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="../assets/zrt-FTOBz95Y.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/models-BxVvPEhL.js">
-    <link rel="stylesheet" crossorigin href="../assets/zrt-B2rXQjjQ.css">
+    <script type="module" crossorigin src="../assets/zrt-GmbeaIm2.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/models-DkfonAlv.js">
+    <link rel="stylesheet" crossorigin href="../assets/zrt-DLmFNXc5.css">
   </head>
   <body>
     <div id="app">
@@ -47,6 +47,13 @@
                 <button type="button" class="seg-btn" data-difficulty="easy">Easy</button>
                 <button type="button" class="seg-btn on" data-difficulty="medium">Medium</button>
                 <button type="button" class="seg-btn" data-difficulty="hard">Hard</button>
+              </div>
+            </div>
+            <div class="setup-row" role="radiogroup" aria-label="Time of day">
+              <span class="setup-label">Time</span>
+              <div class="seg" id="tod-select">
+                <button type="button" class="seg-btn on" data-tod="day">Day</button>
+                <button type="button" class="seg-btn" data-tod="night">Night</button>
               </div>
             </div>
             <p class="fine" id="difficulty-blurb"></p>
@@ -183,6 +190,7 @@
           <!-- ZRT extras: row above the left FIRE button, same size as jump/crouch/ads. -->
           <button id="btn-swap" class="touch-btn extra extra-1" type="button">GUN</button>
           <button id="btn-barricade" class="touch-btn extra extra-2 hidden" type="button">BAR</button>
+          <button id="btn-torch" class="touch-btn extra extra-3 hidden" type="button">TORCH</button>
         </div>
       </div>
 
