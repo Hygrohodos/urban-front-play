@@ -19,9 +19,9 @@
     />
     <title>Zombie Response Team</title>
     <link rel="icon" href="../zrt/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="../assets/zrt-GmbeaIm2.js"></script>
+    <script type="module" crossorigin src="../assets/zrt-BNZAwXgb.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/models-DkfonAlv.js">
-    <link rel="stylesheet" crossorigin href="../assets/zrt-DLmFNXc5.css">
+    <link rel="stylesheet" crossorigin href="../assets/zrt-BD9kpEF-.css">
   </head>
   <body>
     <div id="app">
@@ -148,8 +148,15 @@
             <span>Civilians <b id="cnt-c">0</b></span>
             <span>Squad <b id="cnt-s">0</b></span>
           </div>
+          <div class="counts kills">
+            <span>Zombies killed <b id="cnt-k">0</b></span>
+            <span>Squad kills <b id="cnt-sk">0</b></span>
+          </div>
           <div class="hp-bar"><i id="hp-fill"></i></div>
         </div>
+        <div id="nuke-timer" class="hidden">60</div>
+        <div id="objective" class="hidden"></div>
+        <div id="nuke-flash"></div>
         <canvas id="minimap" width="150" height="150"></canvas>
         <div id="toast"></div>
         <div id="bar-prompt" class="hidden"></div>
@@ -191,6 +198,7 @@
           <button id="btn-swap" class="touch-btn extra extra-1" type="button">GUN</button>
           <button id="btn-barricade" class="touch-btn extra extra-2 hidden" type="button">BAR</button>
           <button id="btn-torch" class="touch-btn extra extra-3 hidden" type="button">TORCH</button>
+          <button id="btn-arm" class="touch-btn extra extra-4 hidden" type="button">ARM</button>
         </div>
       </div>
 
